@@ -1,12 +1,10 @@
 {
   "name": "career_profile_website",
   "version": "1.0.0",
-  "description": "Professional profile website with personal photo gallery",
+  "description": "Professional profile website deployed with GitHub Pages",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.18.2"
+    "start": "node server.js",
+    "preview": "node server.js"
   }
 }
