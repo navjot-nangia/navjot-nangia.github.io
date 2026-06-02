@@ -272,6 +272,30 @@ h3 {
   font-size: 1.22rem;
 }
 
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 780px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-tags li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+  font-weight: 760;
+}
+
 .hero-actions,
 .footer-actions {
   display: flex;
@@ -420,6 +444,40 @@ h3 {
   height: 2px;
   border-radius: 99px;
   background: var(--gold);
+}
+
+.outcome-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.outcome-item {
+  position: relative;
+  padding: 24px 24px 24px 30px;
+  border-left: 4px solid var(--leaf);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(238, 247, 240, 0.92), rgba(255, 255, 255, 0.88)),
+    #fff;
+  box-shadow: 0 18px 48px rgba(19, 32, 24, 0.055);
+}
+
+.outcome-item span {
+  display: inline-flex;
+  margin-bottom: 12px;
+  color: var(--leaf);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.outcome-item h3 {
+  color: var(--leaf-dark);
+}
+
+.outcome-item p {
+  margin-top: 10px;
+  color: var(--muted);
 }
 
 .focus-grid,
@@ -751,6 +809,7 @@ h3 {
 
 .js .reveal,
 .js .focus-card,
+.js .outcome-item,
 .js .project-card,
 .js .timeline-item,
 .js .education-list article,
@@ -764,6 +823,7 @@ h3 {
 
 .js .reveal.is-visible,
 .js .focus-card.is-visible,
+.js .outcome-item.is-visible,
 .js .project-card.is-visible,
 .js .timeline-item.is-visible,
 .js .education-list article.is-visible,

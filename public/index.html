@@ -4,16 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Navjot Singh | Precision Agriculture and AI Research</title>
+    <meta name="theme-color" content="#123c27" />
     <meta
       name="description"
       content="Navjot Singh is a Texas A&M precision agriculture researcher and PhD student applying drones, computer vision, machine learning, and field science to digital agriculture and weed management."
     />
+    <link rel="canonical" href="https://navjot-nangia.github.io/" />
     <meta property="og:title" content="Navjot Singh | Precision Agriculture and AI Research" />
     <meta
       property="og:description"
       content="Research profile for Navjot Singh, focused on digital agriculture, machine learning, computer vision, UAV imaging, and weed science."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://navjot-nangia.github.io/" />
+    <meta property="og:image" content="https://navjot-nangia.github.io/images/25FD9FEF-2130-45EB-91DF-70129413114D.jpeg" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -30,6 +34,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#profile">Profile</a>
         <a href="#focus">Focus</a>
+        <a href="#outcomes">Outcomes</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
@@ -67,6 +72,12 @@
               measurements into practical decision support for crop and weed
               management.
             </p>
+            <ul class="hero-tags" aria-label="Research themes">
+              <li>College Station, Texas</li>
+              <li>Precision spraying</li>
+              <li>Computer vision datasets</li>
+              <li>Field-to-model workflows</li>
+            </ul>
             <div class="hero-actions" aria-label="Primary links">
               <a class="button button-primary" href="mailto:navjotnangia@gmail.com">
                 Email Navjot
@@ -165,6 +176,45 @@
               <p>
                 Dataset curation, image review, field data organization, and
                 reproducible workflows for digital agriculture research.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="outcomes" aria-labelledby="outcomes-title">
+        <div class="section-inner split">
+          <div class="section-heading reveal">
+            <p class="section-kicker">Research Outcomes</p>
+            <h2 id="outcomes-title">Turning field complexity into usable research products.</h2>
+          </div>
+
+          <div class="outcome-stack reveal">
+            <article class="outcome-item">
+              <span>Measure</span>
+              <h3>Field protocols that produce reliable ground truth.</h3>
+              <p>
+                From plot setup to sensor checks and image capture, the work
+                starts with clean, repeatable field measurements that AI models
+                can actually learn from.
+              </p>
+            </article>
+            <article class="outcome-item">
+              <span>Model</span>
+              <h3>Computer-vision workflows connected to agronomic questions.</h3>
+              <p>
+                Drone imagery, annotation review, and machine-learning
+                experiments are framed around practical decisions in weed
+                control, irrigation, scouting, and crop response.
+              </p>
+            </article>
+            <article class="outcome-item">
+              <span>Translate</span>
+              <h3>Results communicated for research and applied audiences.</h3>
+              <p>
+                The goal is not just a model score. It is clearer evidence,
+                better field interpretation, and tools collaborators can use in
+                the next trial.
               </p>
             </article>
           </div>
@@ -482,7 +532,7 @@
     <script>
       const root = document.documentElement;
       const revealItems = document.querySelectorAll(
-        ".reveal, .focus-card, .project-card, .timeline-item, .education-list article, .gallery-grid img"
+        ".reveal, .focus-card, .outcome-item, .project-card, .timeline-item, .education-list article, .gallery-grid img"
       );
 
       revealItems.forEach((item, index) => {

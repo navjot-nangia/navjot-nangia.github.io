@@ -22,10 +22,13 @@ const mimeTypes = {
 function safeFilePath(requestUrl) {
   const parsedUrl = new URL(requestUrl, `http://${host}:${port}`);
   const decodedPath = decodeURIComponent(parsedUrl.pathname);
-  const normalizedPath = path.normalize(decodedPath).replace(/^(\.\.[/\\])+/, "");
-  const filePath = path.join(publicDir, normalizedPath === "/" ? "index.html" : normalizedPath);
+  const requestedPath =
+    decodedPath === "/"
+      ? "index.html"
+      : path.normalize(decodedPath).replace(/^[/\\]+/, "").replace(/^(\.\.[/\\])+/, "");
+  const filePath = path.resolve(publicDir, requestedPath);
 
-  if (!filePath.startsWith(publicDir)) {
+  if (!filePath.startsWith(`${publicDir}${path.sep}`) && filePath !== publicDir) {
     return path.join(publicDir, "index.html");
   }
 
