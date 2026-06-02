@@ -669,6 +669,7 @@ h3 {
 }
 
 .gallery-grid img {
+  grid-column: span 2;
   width: 100%;
   min-height: 220px;
   aspect-ratio: 4 / 3;
@@ -682,16 +683,6 @@ h3 {
     box-shadow 260ms ease;
 }
 
-.gallery-grid img:nth-child(1),
-.gallery-grid img:nth-child(2) {
-  grid-column: span 3;
-  aspect-ratio: 16 / 10;
-}
-
-.gallery-grid img:nth-child(n + 3) {
-  grid-column: span 2;
-}
-
 .gallery-grid img:nth-child(2),
 .gallery-grid img:nth-child(4),
 .gallery-grid img:nth-child(5),
@@ -699,6 +690,14 @@ h3 {
 .gallery-grid img:nth-child(7),
 .gallery-grid img:nth-child(9) {
   object-position: center 28%;
+}
+
+.gallery-grid img.gallery-focus-top {
+  object-position: center 24%;
+}
+
+.gallery-grid img.gallery-focus-low {
+  object-position: center 62%;
 }
 
 .gallery-grid img:hover {
