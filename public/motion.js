@@ -10,7 +10,6 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const nav = [...document.querySelectorAll('nav a[href^="#"]')];
   const destinations = nav.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
-  const stacks = [...document.querySelectorAll('.project-stack')].map(el => [...el.querySelectorAll('.stack-card')]);
   // Continuous decks: compact offsets, fitted at each viewport size.
   // Do not pin a card taller than its available viewport; it remains readable.
   const decks = [...document.querySelectorAll('.continuous-stack')].map(stack => [...stack.querySelectorAll('.stack-card')]);
@@ -46,7 +45,7 @@
       else link.removeAttribute('aria-current');
     });
     if (reduce.matches) { deck.forEach(panel => {panel.style.setProperty('--stack-cover','0');panel.style.setProperty('--stack-text-opacity','1');}); return; }
-    for (const panels of stacks) {
+    for (const panels of decks) {
       let current = null;
       for (const panel of panels) {
         const box = panel.getBoundingClientRect();
@@ -65,11 +64,13 @@
       for (let index = panels.length - 1; index >= 0; index--) {
         const panel = panels[index], box = bounds[index];
         const overlap = Math.max(0, box.bottom - nextTop);
-        const span = Math.max(60, box.height * 0.85);
-        const fade = Math.min(1, overlap / span);
+        // Fade the outgoing content through most of the incoming slide,
+        // independent of the next card's height. Each deck has its own bounds.
+        const pinned = getComputedStyle(panel).position === 'sticky';
+        const fade = pinned ? Math.min(1, overlap / Math.max(100, box.height * .72)) : 0;
         const ease = fade * fade * (3 - 2 * fade);
         panel.style.setProperty('--stack-cover', ease.toFixed(3));
-        const textFade = Math.min(1, overlap / 72);
+        const textFade = pinned ? Math.min(1, overlap / Math.max(100, box.height * .55)) : 0;
         panel.style.setProperty('--stack-text-opacity', (1-textFade*textFade*(3-2*textFade)).toFixed(3));
         panel.classList.toggle('is-current', panel === current);
         nextTop = Math.min(nextTop, box.top);
