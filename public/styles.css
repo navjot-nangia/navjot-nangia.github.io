@@ -461,3 +461,32 @@ footer{background:#080808;color:#f1f1f1;border-top:1px solid #303030}
   .segmentation-featured a{height:auto}
   .segmentation-featured a img{height:auto;width:100%}
 }
+
+/* IWRC: the research tile shows collection, greenhouse and team training.
+   Six authentic app views remain individually clickable. */
+.iwrc-project-gallery{
+  position:absolute;inset:0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);
+  grid-template-areas:"tablet plants training";
+  gap:9px;padding:9px;align-items:stretch;
+}
+.iwrc-project-gallery .iwrc-tablet{grid-area:tablet}
+.iwrc-project-gallery .iwrc-plants{grid-area:plants}
+.iwrc-project-gallery .iwrc-training{grid-area:training}
+.iwrc-project-gallery a{display:block;min-height:0;min-width:0;width:100%;height:100%;overflow:hidden}
+.iwrc-project-gallery a img{position:static;display:block;width:100%;height:100%;object-fit:contain;transform:none;transition:none}
+#iwrc .iwrc-expanded-gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:7px}
+#iwrc .iwrc-expanded-gallery figcaption{min-height:2.4em;line-height:1.18}
+@media (min-width:621px) and (max-width:879px){
+  #iwrc .iwrc-expanded-gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .continuous-stack #iwrc-research .stack-media{height:auto;min-height:0;display:block}
+  .iwrc-project-gallery{
+    position:static;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;
+    grid-template-areas:"tablet plants" "training training";gap:6px;padding:6px;
+  }
+  .iwrc-project-gallery a{height:auto}
+  .iwrc-project-gallery a img{height:auto}
+  #iwrc .iwrc-expanded-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:auto}
+}
