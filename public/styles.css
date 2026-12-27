@@ -149,7 +149,8 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--paper);line-height:
 .continuous-stack .stack-card{position:sticky;top:var(--pin-top,calc(88px + var(--order)*8px));z-index:calc(2 + var(--order));}
 .continuous-stack .stack-card.is-current{border-color:#a5a5a5}
 .continuous-stack .stack-card[data-oversize="true"]{position:relative;top:auto}
-.continuous-stack .stack-card:focus-within{z-index:20}
+/* Focus must never lift an earlier sliding card above an incoming card. */
+.continuous-stack .stack-card:focus-within,.continuous-stack .stack-card:focus-visible{z-index:calc(2 + var(--order));}
 @media(max-width:620px){
  .continuous-stack{gap:42px;padding-bottom:80px}
  .continuous-stack .stack-card{top:var(--pin-top,calc(102px + var(--order)*5px))}
@@ -254,7 +255,7 @@ footer{background:#080808;color:#f1f1f1;border-top:1px solid #303030}
 .continuous-stack .stack-card.is-backdrop::after{
  content:"";position:absolute;inset:0;background:#080808;z-index:8;pointer-events:none;
 }
-.continuous-stack .stack-card.is-backdrop:focus-within::after{display:none}
+
 
 /* A seamless, single-row filmstrip, moving right to left. */
 .gallery-marquee-section{padding-block:44px 56px;overflow:hidden}
@@ -324,7 +325,7 @@ footer{background:#080808;color:#f1f1f1;border-top:1px solid #303030}
 .continuous-stack .app-links .button{min-height:34px;padding:9px 13px;font-size:.78rem}
 .continuous-stack .stack-link{margin-top:0;font-size:.88rem}
 .continuous-stack .stack-card::after{content:"";position:absolute;inset:0;z-index:8;background:#080808;pointer-events:none;opacity:var(--stack-cover,0);transition:opacity 100ms linear}
-.continuous-stack .stack-card:focus-within::after{opacity:0}
+
 .continuous-stack .stack-card.is-current{border-color:#777}
 @media(max-width:620px){
  .gallery-marquee-section{padding-block:16px 24px}
@@ -348,7 +349,7 @@ footer{background:#080808;color:#f1f1f1;border-top:1px solid #303030}
 }
 /* Text recedes first so only imagery briefly fades during an incoming slide. */
 .continuous-stack .stack-head,.continuous-stack .stack-copy,.continuous-stack .app-info{opacity:var(--stack-text-opacity,1);transition:opacity 100ms linear}
-.continuous-stack .stack-card:focus-within .stack-head,.continuous-stack .stack-card:focus-within .stack-copy,.continuous-stack .stack-card:focus-within .app-info{opacity:1}
+
 @media(prefers-reduced-motion:reduce){.continuous-stack .stack-head,.continuous-stack .stack-copy,.continuous-stack .app-info{opacity:1}}
 
 /* Reveal a selectable contact address beneath the footer buttons. */
