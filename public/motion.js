@@ -93,20 +93,107 @@
   }));
   reduce.addEventListener?.('change', schedule);
   const gallery = document.querySelector('.gallery-marquee-section');
-  const pause = gallery?.querySelector('.gallery-pause');
+  const rail = gallery?.querySelector('.gallery-marquee');
   const track = gallery?.querySelector('.gallery-track');
   const firstRow = gallery?.querySelector('.gallery-row');
-  if (track && firstRow) {
-    const fitGallerySpeed = () => {
-      const width = firstRow.getBoundingClientRect().width;
-      if (width > 0) track.style.setProperty('--gallery-duration', Math.max(38, width / 50) + 's');
+  const pause = gallery?.querySelector('.gallery-pause');
+  if (rail && track && firstRow) {
+    // Use one continuous position for both autoplay and direct manipulation.
+    // The two identical rows make wrapping imperceptible in either direction.
+    let width = 0, position = 0, previousTime = 0, holdUntil = 0;
+    let drag = null, hovered = false, inView = true;
+    const wrap = value => width ? ((value % width) + width) % width : 0;
+    const render = () => {
+      if (reduce.matches) return;
+      track.style.transform = 'translate3d(' + (-position) + 'px,0,0)';
     };
-    fitGallerySpeed();
-    if ('ResizeObserver' in window) new ResizeObserver(fitGallerySpeed).observe(firstRow);
-    else window.addEventListener('resize', fitGallerySpeed, {passive:true});
-  }
-  if (gallery && pause) {
-    pause.addEventListener('click', () => {
+    const measure = () => {
+      const next = firstRow.getBoundingClientRect().width;
+      if (next > 0) {
+        position = width ? wrap(position) / width * next : 0;
+        width = next;
+        render();
+      }
+    };
+    const moveBy = amount => {
+      if (reduce.matches) rail.scrollLeft += amount;
+      else { position = wrap(position + amount); render(); }
+      holdUntil = performance.now() + 2300;
+    };
+    const tick = time => {
+      const delta = previousTime ? Math.min(50, time - previousTime) : 0;
+      previousTime = time;
+      if (!reduce.matches && width > 0 && !drag && !hovered &&
+          !rail.matches(':focus-visible') && !gallery.classList.contains('gallery-paused') &&
+          inView && !document.hidden && time >= holdUntil) {
+        position = wrap(position + delta * Math.min(50, width / 38) / 1000);
+        render();
+      }
+      requestAnimationFrame(tick);
+    };
+    rail.classList.add('gallery-interactive');
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(firstRow);
+    else window.addEventListener('resize', measure, {passive:true});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => { inView = entries[0].isIntersecting; }, {rootMargin:'40px'}).observe(rail);
+    }
+    rail.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovered = true; });
+    rail.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovered = false; });
+    rail.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      drag = {id:e.pointerId, x:e.clientX, y:e.clientY, lastX:e.clientX, active:false};
+      holdUntil = performance.now() + 2300;
+      try { rail.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    rail.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) return;
+        if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(dy)) return;
+        drag.active = true;
+        rail.classList.add('gallery-dragging');
+      }
+      moveBy(drag.lastX - e.clientX);
+      drag.lastX = e.clientX;
+      if (e.cancelable) e.preventDefault();
+    });
+    const release = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      rail.classList.remove('gallery-dragging');
+      holdUntil = performance.now() + 2300;
+      try { if (rail.hasPointerCapture(e.pointerId)) rail.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    rail.addEventListener('pointerup', release);
+    rail.addEventListener('pointercancel', release);
+    rail.addEventListener('lostpointercapture', release);
+    rail.addEventListener('dragstart', e => e.preventDefault());
+    rail.addEventListener('wheel', e => {
+      const delta = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+      if (!delta || (!e.shiftKey && Math.abs(delta) <= Math.abs(e.deltaY))) return;
+      const factor = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? rail.clientWidth : 1;
+      e.preventDefault();
+      moveBy(delta * factor);
+    }, {passive:false});
+    rail.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      moveBy((e.key === 'ArrowRight' ? 1 : -1) * Math.max(100, rail.clientWidth * .45));
+    });
+    reduce.addEventListener?.('change', () => {
+      if (reduce.matches) {
+        track.style.transform = '';
+        rail.scrollLeft = position;
+      } else {
+        position = wrap(rail.scrollLeft);
+        rail.scrollLeft = 0;
+        render();
+      }
+    });
+    requestAnimationFrame(tick);
+    if (pause) pause.addEventListener('click', () => {
       const paused = gallery.classList.toggle('gallery-paused');
       pause.setAttribute('aria-pressed', String(paused));
       pause.textContent = paused ? 'Play gallery' : 'Pause gallery';
