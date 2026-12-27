@@ -432,3 +432,32 @@ footer{background:#080808;color:#f1f1f1;border-top:1px solid #303030}
 @media(prefers-reduced-motion:reduce) and (min-width:621px){
   .continuous-stack .stack-body{height:auto;grid-template-rows:clamp(220px,48vh,390px) auto;}
 }
+
+/* Weed segmentation: two RGB/mask/overlay comparisons at left and
+   the original family-level result at right, all opening at full size. */
+.continuous-stack .segmentation-featured{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  grid-template-areas:"grass chart" "broadleaf chart";
+  padding:9px;
+  gap:8px;
+  align-items:stretch;
+}
+.segmentation-featured .seg-example-grass{grid-area:grass}
+.segmentation-featured .seg-example-broadleaf{grid-area:broadleaf}
+.segmentation-featured .seg-family-chart{grid-area:chart}
+.segmentation-featured a{min-width:0;min-height:0}
+.segmentation-featured a img{height:100%;width:100%;object-fit:contain}
+@media(max-width:620px){
+  .continuous-stack #weed-segmentation .stack-media{height:auto;min-height:0;display:block}
+  .continuous-stack .segmentation-featured{
+    position:static;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    grid-template-areas:"grass" "broadleaf" "chart";
+    padding:6px;
+    gap:5px;
+  }
+  .segmentation-featured a{height:auto}
+  .segmentation-featured a img{height:auto;width:100%}
+}
